@@ -1,0 +1,42 @@
+<html>
+
+<head>
+    <%- include('../partials/admin-head') %>
+</head>
+
+<body>
+
+    <%- include('../partials/panel-header', {active: 'comments' }) %>
+
+        <main>
+            <% for (var comment of comments) { %>
+                <div class="page">
+                    <div class="page-url">
+                        <a href="<%- comment.slug + '#comments' %>"><%- comment.slug %></a>
+                    </div>
+                    <div>
+                        <p>
+                            <strong><%=comment.name %></strong>
+                            <span><%=comment.text %></span>
+                        </p>
+                    </div>
+                    <div class="page-edit">
+                        <% if (comment.approved != true && config.commentsRequireApproval) { %>
+                            <form action="<%- '/approve/' + comment.slug + '/' + comment.id %>" method="post">
+                              <%- include('../partials/csrf') %>
+                              <button type="submit" class="link-button">Approve</button>
+                            </form> |
+                        <% } %>
+                        <form action="<%- '/moderate/' + comment.slug + '/' + comment.id %>" method="post">
+                          <%- include('../partials/csrf') %>
+                          <button type="submit" class="link-button">Delete</button>
+                        </form>
+                    </div>
+                    <hr>
+                </div>
+            <% } %>
+
+        </main>
+</body>
+
+</html>

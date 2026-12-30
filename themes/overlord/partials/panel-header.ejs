@@ -1,0 +1,22 @@
+<section>
+  <nav>
+    <ul>
+      <li><div>Hi <%= user.username %></div></li>
+      <li><a href="/">home</a></li>
+
+      <% ['content', 'media', 'comments', 'settings'].forEach(val => { %>
+        <% if (active == val) { %>
+          <li><%- val %></li>
+        <% } else { %>
+          <li><a href="/<%- val %>"><%- val %></a></li>
+      <% }}) %>
+
+      <li>
+        <form action="/logout" method="post">
+          <%- include('csrf') %>
+          <button type="submit" class="link-button">logout</button>
+        </form>
+      </li>
+    </ul>
+  </nav>
+</section>

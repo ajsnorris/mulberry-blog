@@ -1,0 +1,40 @@
+{
+  "name": "mulberrypress",
+  "version": "1.1.7",
+  "description": "Mulberry Website Builder",
+  "author": "Mihai Ciuraru <hi@mihai.fm>",
+  "keywords": [
+    "mulberrypress",
+    "mulberry",
+    "website",
+    "site",
+    "generator",
+    "static",
+    "cms"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "bin": {
+    "mulberrypress": "cli.js"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "express-session": "1.19.0",
+    "connect-ensure-login": "0.1.1",
+    "passport": "0.6.0",
+    "passport-local": "1.0.0",
+    "glob": "15.0.20",
+    "ejs": "3.1.10",
+    "front-matter": "4.0.2",
+    "marked": "4.3.0",
+    "feed": "4.2.2",
+    "sharp": "0.35.6",
+    "dayjs": "1.11.23",
+    "highlight.js": "11.13.0",
+    "nodemailer": "11.4.1",
+    "multer": "2.5.0"
+  }
+}
