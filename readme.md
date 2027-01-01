@@ -134,3 +134,6 @@ Direct HTTPS from Node is also supported:
 ## Showcase
 
 [https://mihai.fm](https://mihai.fm)
+
+## SSH
+ssh -i ~/Documents/Keys/blog-oracle.key ubuntu@163.192.200.49
